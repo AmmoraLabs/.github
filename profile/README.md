@@ -1,4 +1,4 @@
-<h1><img src="https://raw.githubusercontent.com/AmmoraLabs/.github/main/profile/assets/ammora-symbol.png" alt="Ammora" width="40" height="40" align="absmiddle"> Markets on GIWA</h1>
+<h1><img src="https://raw.githubusercontent.com/AmmoraLabs/.github/main/profile/assets/ammora-symbol.png" alt="Ammora" width="40" height="40" align="absmiddle"> Dynamic Liquidity Market&nbsp;Maker on&nbsp;GIWA</h1>
 
 Launch tokens on bonding curves, trade in graduated pools, or create markets for existing assets. Manage liquidity positions and claim earned fees on GIWA Sepolia.
 
