@@ -42,15 +42,19 @@ Partners can start with the [stablecoin integration guide](https://docs.ammora.o
 
 ### Swap routing
 
-A routed swap uses a fresh quote from eligible markets. Review the route and limits before confirming it in your wallet. [Routing guide](https://docs.ammora.org/guides/src-routing-readme)
+Ammora quotes eligible markets and shows the route and minimum received. Review both before signing. The router settles the swap on GIWA, and the receipt confirms the output. [Routing guide](https://docs.ammora.org/guides/src-routing-readme)
 
 ```mermaid
-flowchart TD
-  Input["Choose a token pair and amount"] --> Quote["Quote eligible pools and curves"]
-  Quote --> Review["Review the route, approvals and minimum received"]
-  Review --> Wallet["Confirm in your wallet"]
-  Wallet --> Router["Router executes the swap on GIWA"]
-  Router --> Receipt["Confirm the output in the transaction receipt"]
+%%{init: {"htmlLabels": false, "sequence": {"diagramMarginX": 8, "diagramMarginY": 8, "actorMargin": 32, "width": 90, "height": 36, "messageMargin": 26, "mirrorActors": false}}}%%
+sequenceDiagram
+  participant App as Ammora
+  participant Wallet as Wallet
+  participant Chain as GIWA
+  App->>Chain: Request quote
+  Chain-->>App: Quote data
+  App->>Wallet: Request signature
+  Wallet->>Chain: Submit swap
+  Chain-->>App: Swap receipt
 ```
 
 ## npm libraries and Ammora Docs
